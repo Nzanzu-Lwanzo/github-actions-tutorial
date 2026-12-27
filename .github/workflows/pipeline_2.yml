@@ -12,5 +12,5 @@ jobs:
         runs-on: ubuntu-24.04
         steps:
             - name: greet from python
-              run: python hello.py
+              run: python ./hello.py
               shell: python
