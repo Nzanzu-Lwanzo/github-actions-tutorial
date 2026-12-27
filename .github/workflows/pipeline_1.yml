@@ -22,4 +22,4 @@ jobs:
 
             - name: Use GITHUB_OUTPUT
               run: |
-                  Previous step says ${{steps.first_step.outputs.GREETING}}
+                  echo "Previous step says ${{steps.first_step.outputs.GREETING}}"
