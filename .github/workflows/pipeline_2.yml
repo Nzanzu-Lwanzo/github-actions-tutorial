@@ -1,0 +1,15 @@
+name: Pipeline 2
+run-name: Pipeline 2
+
+on:
+    push:
+        paths:
+            - "!*/*.md"
+
+jobs:
+    first_job:
+        runs-on: ubuntu-24.04
+        steps:
+            - name: greet from python
+              run: python hello.py
+              shell: python
