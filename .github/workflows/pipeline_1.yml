@@ -31,3 +31,10 @@ jobs:
 
             - name: Use GITHUB_ENV
               run: echo "first_step says $GREETING_ENV"
+
+    second_job:
+        runs-on: ubuntu-24.04
+        steps:
+            - name: first_step
+              id: second_job_first_step
+              run: echo "first job first step says ... $GREETING_ENV"
