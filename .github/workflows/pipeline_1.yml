@@ -3,9 +3,15 @@ run-name: Pipeline 1 (Run Name)
 
 on:
     workflow_dispatch:
+        inputs:
+            name:
+                type: string
+                default: world
+                required: true
 
 jobs:
     first_job:
         runs-on: ubuntu-24.04
         steps:
-            run: echo "Hello world"
+            - name: Greet a user
+              run: echo "Hello, ${{inputs.name}}!"
