@@ -1,11 +1,11 @@
 name: Pipeline 2
-run-name: Pipeline 2
+run-name: Pipeline ${{github.action_ref}}
 
 on:
     push:
         branches: ["main"]
         paths-ignore:
-            - "README.md"
+            - "*.md"
 
 jobs:
     first_job:
