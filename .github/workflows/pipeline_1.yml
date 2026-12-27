@@ -18,8 +18,16 @@ jobs:
               run: |
                   GREETING="Hello, ${{inputs.name}}!";
                   echo $GREETING;
+                    
+                  # GITHUB_OUTPUT is from one step to another
                   echo "GREETING=${GREETING}" >> "$GITHUB_OUTPUT"
+
+                  # GITHUB_ENV is job scoped  
+                  echo "GREETING_ENV=${GREETING}" >> "$GITHUB_ENV"
 
             - name: Use GITHUB_OUTPUT
               run: |
                   echo "Previous step says ${{steps.first_step.outputs.GREETING}}"
+
+            - name: Use GITHUB_ENV
+              run: echo "first_step says $GREETING_ENV"
