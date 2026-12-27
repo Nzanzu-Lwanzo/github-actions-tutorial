@@ -5,7 +5,7 @@ on:
     push:
         branches: ["main"]
         paths-ignore:
-            - "*/*.md"
+            - "README.md"
 
 jobs:
     first_job:
