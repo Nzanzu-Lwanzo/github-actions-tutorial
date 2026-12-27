@@ -1,5 +1,5 @@
 name: Pipeline 1
-run-name: Pipeline 1 (Run Name)
+run-name: Greeting ${{inputs.name}}
 
 on:
     workflow_dispatch:
