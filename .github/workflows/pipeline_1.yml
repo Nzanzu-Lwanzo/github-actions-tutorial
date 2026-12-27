@@ -34,6 +34,7 @@ jobs:
 
     second_job:
         runs-on: ubuntu-24.04
+        needs: first_job
         steps:
             - name: first_step
               id: second_job_first_step
