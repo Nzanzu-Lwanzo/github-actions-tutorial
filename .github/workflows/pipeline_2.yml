@@ -1,5 +1,5 @@
 name: Pipeline 2
-run-name: Pipeline ${{github.action_ref}}
+run-name: ${{github.event_name}} to ${{github.ref_name}}
 
 on:
     push:
