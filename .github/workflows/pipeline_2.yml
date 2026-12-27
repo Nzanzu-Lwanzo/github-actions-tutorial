@@ -1,12 +1,12 @@
 name: Pipeline 2
-run-name:  ${{github.run_id}} - ${{github.event_name}} to ${{github.ref_name}}
+run-name: ${{github.run_id}} - ${{github.event_name}} to ${{github.ref_name}}
 
 on:
     push:
         branches: ["main"]
         paths-ignore:
             - "*.md"
-            - "*_1.yml"
+            - ".github/workflows/pipeline_1.yml"
 
 jobs:
     first_job:
