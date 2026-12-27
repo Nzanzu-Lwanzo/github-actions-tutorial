@@ -3,6 +3,7 @@ run-name: Pipeline 2
 
 on:
     push:
+        branches: ["main"]
         paths:
             - "!*/*.md"
 
