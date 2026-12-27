@@ -14,6 +14,12 @@ jobs:
         runs-on: ubuntu-24.04
         steps:
             - name: Greet a user
+              id: first_step
               run: |
-                  GREETING="Hello, ${{inputs.name}}!"
+                  GREETING="Hello, ${{inputs.name}}!";
                   echo $GREETING;
+                  echo "GREETING=${GREETING}" >> "$GITHUB_OUTPUT"
+
+            - name: Use GITHUB_OUTPUT
+              run: |
+                  Previous step says ${{steps.first_step.outputs.GREETING}}
