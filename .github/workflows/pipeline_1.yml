@@ -15,7 +15,7 @@ jobs:
         steps:
             - name: Greet a user
               run: |
-                  GREETING=$"Hello, ${{inputs.name}}!"
+                  GREETING="Hello, ${{inputs.name}}!"
                   echo $GREETING;
 
                   echo "${{github.action_path}} is the action_path"
