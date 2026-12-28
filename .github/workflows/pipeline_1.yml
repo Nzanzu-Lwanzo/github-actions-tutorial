@@ -12,6 +12,8 @@ on:
 jobs:
     first_job:
         runs-on: ubuntu-24.04
+        outputs:
+            GREETING_ENV: ${{ steps.first_step.outputs.GREETING_ENV }}
         steps:
             - name: Greet a user
               id: first_step
