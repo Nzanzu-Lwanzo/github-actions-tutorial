@@ -13,7 +13,7 @@ jobs:
     first_job:
         runs-on: ubuntu-24.04
         outputs:
-            GREETING: ${{ steps.first_step.outputs.GREETING_ENV }}
+            GREETING: ${{ steps.first_step.outputs.GREETING }}
         steps:
             - name: Greet a user
               id: first_step
