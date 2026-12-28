@@ -42,5 +42,8 @@ jobs:
             - name: greet-a-user
               id: consumer_greet-a-user
               run: |
+                # Will be UNSET because env variables do not persist accross jobs
                 echo "consumer says (from env) ... ${GREETING_ENV:-<UNSET>}"
+
+                # Use outputs to pass values from jobs to others
                 echo "consumer says (from outputs) ... ${{needs.producer.outputs.GREETING}}"
