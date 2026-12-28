@@ -13,7 +13,7 @@ jobs:
     first_job:
         runs-on: ubuntu-24.04
         outputs:
-            GREETING_ENV: ${{ steps.first_step.outputs.GREETING_ENV }}
+            GREETING: ${{ steps.first_step.outputs.GREETING_ENV }}
         steps:
             - name: Greet a user
               id: first_step
@@ -40,4 +40,6 @@ jobs:
         steps:
             - name: first_step
               id: second_job_first_step
-              run: echo "first job first step says ... $GREETING_ENV"
+              run: |
+                echo "first job first step says (from env) ... ${GREETING_ENV:-<UNSET>}"
+                echo "first job first step says (from outputs) ... ${{needs.first_job.outputs.GREETING}}"
