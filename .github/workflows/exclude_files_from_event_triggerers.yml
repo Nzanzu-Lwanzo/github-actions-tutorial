@@ -1,4 +1,4 @@
-name: Pipeline 2
+name: Exclude files from event triggerers
 run-name: ${{github.run_id}} - ${{github.event_name}} to ${{github.ref_name}}
 
 on:
@@ -6,7 +6,7 @@ on:
         branches: ["main"]
         paths-ignore:
             - "*.md"
-            - ".github/workflows/pipeline_1.yml"
+            - ".github/workflows/.github/workflows/passing_values_between_jobs_and_steps_1.yml.yml"
 
 jobs:
     first_job:
